@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile</title>
+
+<style>
+
+/* ===== ROOT COLORS (AUTO DARK MODE) ===== */
+:root {
+    --bg: #ffffff;
+    --text: #111;
+    --card: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0f0f0f;
+        --text: #f5f5f5;
+        --card: #1c1c1e;
+    }
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+/* ===== PARALLAX HEADER ===== */
+.parallax {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+}
+
+.parallax img {
+    position: absolute;
+    width: 100%;
+    height: 120%;
+    object-fit: cover;
+    transform: translateY(0);
+    transition: transform 0.1s;
+}
+
+/* OVERLAY */
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.4));
+}
+
+/* ===== AVATAR ===== */
+.avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin: -60px auto 10px;
+    display: block;
+    border: 4px solid white;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+
+    animation: fadeIn 0.8s ease forwards;
+}
+
+/* ===== TEXT ===== */
+.name {
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.title {
+    text-align: center;
+    color: gray;
+    margin-bottom: 10px;
+}
+
+.bio {
+    text-align: center;
+    padding: 0 20px;
+}
+
+/* ===== BUTTON ===== */
+.button {
+    display: block;
+    width: 160px;
+    margin: 20px auto;
+    padding: 12px;
+    text-align: center;
+    background: #007AFF;
+    color: white;
+    border-radius: 12px;
+    text-decoration: none;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: all 0.2s;
+}
+
+.button:hover {
+    transform: scale(1.05);
+}
+
+/* ===== CARD ===== */
+.card {
+    background: var(--card);
+    margin: 20px;
+    padding: 16px;
+    border-radius: 16px;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+}
+
+.card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.8);}
+    to { opacity: 1; transform: scale(1);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PARALLAX -->
+<div class="parallax">
+    <img id="bg" src="https://picsum.photos/800/600">
+    <div class="overlay"></div>
+</div>
+
+<!-- PROFILE -->
+<img src="https://via.placeholder.com/150" class="avatar">
+
+<div class="name">Nguyễn Văn A</div>
+<div class="title">iOS Developer 🚀</div>
+<div class="bio">Đam mê xây dựng ứng dụng đẹp và mượt.</div>
+
+<a href="mailto:your@email.com" class="button">Contact</a>
+
+<!-- CONTENT -->
+<div class="card">
+    <h3>About Me</h3>
+    <p>Tôi là iOS Developer, thích SwiftUI và UI/UX.</p>
+</div>
+
+<div class="card">
+    <h3>Projects</h3>
+    <p>📱 Portfolio App</p>
+    <p>✅ Todo App</p>
+    <p>🌦 Weather App</p>
+</div>
+
+<script>
+
+/* ===== PARALLAX EFFECT ===== */
+window.addEventListener("scroll", function() {
+    const scrollY = window.scrollY;
+    document.getElementById("bg").style.transform =
+        "translateY(" + scrollY * 0.4 + "px)";
+});
+
+/* ===== SCROLL ANIMATION ===== */
+const cards = document.querySelectorAll('.card');
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+        }
+    });
+});
+
+cards.forEach(card => observer.observe(card));
+
+</script>
+
+</body>
+</html>
